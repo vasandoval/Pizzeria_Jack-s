@@ -34,7 +34,7 @@ formulario.addEventListener("submit", async function(evento) {
             );
         }
 
-        window.location.replace("/admin/");
+        window.location.replace("/Admin/");
 
     } catch (error) {
         mensaje.textContent = error.message;

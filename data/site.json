@@ -2,10 +2,10 @@
   "brand": {
     "name": "Pizzería JACK'S",
     "logo": "assets/logo/logo-jacks.jpeg",
-    "whatsapp": "",
+    "whatsapp": "573132634986",
     "socialLinks": {
-      "instagram": "",
-      "facebook": ""
+      "instagram": "https://www.instagram.com/jacks_pizzeria8072/",
+      "facebook": "https://www.facebook.com/p/jacks_pizzeria8072-100032359076604/"
     }
   },
   "home": {
@@ -17,7 +17,22 @@
     },
     "stats": [],
     "featuredProduct": {},
-    "combos": [],
+    "combos": [
+      {
+        "image": "assets/Fotos/Combo Ham Sencilla.jpeg",
+        "category": "Hamburguesas",
+        "name": "Hamburguesa sencilla en combo",
+        "description": "Papas + Gaseosa",
+        "price": "$18.500"
+      },
+      {
+        "image": "assets/Fotos/Combo Ham Trijack's.jpeg",
+        "category": "Hamburguesa",
+        "name": "Hamburguesa Trijack's en combo",
+        "description": "Carne de res, cerdo y pollo, tocineta, tres porciones de queso, huevo de codorniz y gaseosa",
+        "price": "$29.500"
+      }
+    ],
     "story": {
       "title": "",
       "description": "",
@@ -26,28 +41,31 @@
   },
   "about": {
     "intro": {
-      "subtitle": "",
-      "title": "",
-      "description": ""
+      "subtitle": "Conócenos",
+      "title": "Sobre Nosotros",
+      "description": "Somos un negocio de familia con 18 años de historia. Conoce cómo empezamos y por qué aquí te sientes como en casa."
     },
     "story": {
-      "title": "",
-      "paragraphs": [],
-      "image": ""
+      "title": "18 años sirviendo con sabor de familia",
+      "paragraphs": [
+        "Pizzería JACK’S nació de un sueño en familia. Empezamos hace 18 años como “La Pizza de Alejo” y, con el tiempo, quisimos que el nombre reflejara lo que somos de verdad, así que lo cambiamos a JACK’S para darle un ambiente más familiar. Desde hace 15 años tenemos nuestra propia sede, y con esfuerzo y cariño hemos crecido poco a poco, junto a las familias y los clientes de siempre que nos visitan.",
+        "Hoy preparamos pizzas, hamburguesas, perros calientes, lasañas y mucho más, siempre con la misma ilusión del primer día. Aquí queremos que te sientas como en casa."
+      ],
+      "image": "assets/Fotos/Local afuera.jpeg"
     },
     "mission": "",
     "vision": "",
     "values": []
   },
   "contact": {
-    "title": "",
-    "subtitle": "",
-    "description": "",
-    "address": "",
-    "phone": "",
-    "hours": "",
-    "mapEmbedUrl": "",
-    "socialText": "",
-    "formEmbedUrl": ""
+    "title": "Contacto",
+    "subtitle": "Escríbenos",
+    "description": "Haz tu pedido por WhatsApp, reserva con anticipación o cuéntanos cómo te fue. Recibimos pagos en efectivo y por transferencia.",
+    "address": "Cl. 20 #22-33, Duitama, Boyacá",
+    "phone": "+57 313 263 4986",
+    "hours": "De 5:00 p. m. a 10:00 p. m.",
+    "mapEmbedUrl": "https://www.google.com/maps?q=Cl.%2020%20%2322-33%2C%20Duitama%2C%20Boyac%C3%A1%2C%20Colombia&output=embed",
+    "socialText": "Síguenos en Instagram y Facebook",
+    "formEmbedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfayFFXcYBa0kZIS9DzyJvkFtSTe6ckCceMdn5ZV1LScYTxSQ/viewform?embedded=true"
   }
 }

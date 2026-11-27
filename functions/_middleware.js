@@ -1,83 +1,40 @@
-
-import {
-    readSession,
-    isAdminUser,
-    jsonResponse
-} from "./_shared/auth.js";
+import { readSession, isCurrentAdminSession, jsonResponse } from "./_shared/auth.js";
 
 export async function onRequest(context) {
     const { request, env } = context;
-
     const url = new URL(request.url);
-    const path = url.pathname;
-    const method = request.method;
+    const pathname = url.pathname;
+    const lower = pathname.toLowerCase();
+    const isAdminPath = lower === "/admin" || lower.startsWith("/admin/");
+    if (!isAdminPath) return context.next();
 
-    // Las páginas públicas de JACK'S no requieren acceso.
-    const esRutaAdmin =
-        path === "/admin" ||
-        path.startsWith("/admin/");
+    const method = request.method.toUpperCase();
+    const isFunctionPath = lower === "/admin/login" || lower === "/admin/logout" || lower.startsWith("/admin/api/");
 
-    if (!esRutaAdmin) {
-        return context.next();
+    // Pages Functions están en /admin/* y los archivos estáticos viven en /Admin/*.
+    // Normalizamos ambos casos sin alterar las rutas de las Functions.
+    if (isFunctionPath && pathname !== lower) {
+        return Response.redirect(new URL(lower, request.url).toString(), 308);
     }
-
-    // Permitir cargar la página de inicio de sesión.
-    if (
-        path === "/admin/login.html" &&
-        (method === "GET" || method === "HEAD")
-    ) {
-        return context.next();
-    }
-
-    // Permitir los archivos CSS y JS necesarios para el login.
-    if (
-        (
-            path === "/admin/login.css" ||
-            path === "/admin/login.js"
-        ) &&
-        (method === "GET" || method === "HEAD")
-    ) {
-        return context.next();
-    }
-
-    // Permitir el endpoint que recibe las credenciales.
-    if (
-        path === "/admin/login" &&
-        method === "POST"
-    ) {
-        return context.next();
-    }
-
-    // Verificar la sesión del administrador.
-    const session = await readSession(
-        request,
-        env.SESSION_SECRET
-    );
-
-    const autorizado =
-        session &&
-        isAdminUser(session.email, env);
-
-    if (!autorizado) {
-
-        // Las solicitudes de API reciben un error JSON.
-        if (
-            path.startsWith("/admin/api/") ||
-            path === "/admin/logout"
-        ) {
-            return jsonResponse(
-                { error: "Necesitas iniciar sesión." },
-                401
-            );
+    if (!isFunctionPath) {
+        const canonicalPath = lower === "/admin" ? "/Admin/" : "/Admin" + pathname.slice(6);
+        if (pathname !== canonicalPath) {
+            return Response.redirect(new URL(canonicalPath, request.url).toString(), 308);
         }
-
-        // Las demás rutas protegidas regresan al login.
-        return Response.redirect(
-            new URL("/admin/login.html", request.url).toString(),
-            302
-        );
     }
 
-    // Si tiene una sesión válida, puede continuar.
-    return context.next();
+    const canonicalLower = new URL(request.url).pathname.toLowerCase();
+    const isLoginPage = canonicalLower === "/admin/login.html";
+    const isLoginAsset = canonicalLower === "/admin/login.js" || canonicalLower === "/admin/login.css";
+    const isLoginEndpoint = canonicalLower === "/admin/login" && method === "POST";
+    if ((isLoginPage || isLoginAsset) && ["GET", "HEAD"].includes(method)) return context.next();
+    if (isLoginEndpoint) return context.next();
+
+    const session = await readSession(request, env.SESSION_SECRET);
+    if (session && await isCurrentAdminSession(session, env)) return context.next();
+
+    if (canonicalLower.startsWith("/admin/api/") || canonicalLower === "/admin/logout") {
+        return jsonResponse({ error: "Necesitas iniciar sesión." }, 401);
+    }
+    return Response.redirect(new URL("/Admin/login.html", request.url).toString(), 302);
 }

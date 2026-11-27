@@ -1,8 +1,171 @@
 {
   "page": {
-    "subtitle": "",
-    "title": "",
+    "subtitle": "Conoce nuestros mejores platillos",
+    "title": "Menú",
     "description": ""
   },
-  "categories": []
+  "categories": [
+    {
+      "id": "categoria-1",
+      "name": "Burger Pizza",
+      "products": [
+        {
+          "name": "Burger Pizza",
+          "description": "Champiñón con Pollo o Hawaiana o Mexicana o Ranchera",
+          "price": "$18.500",
+          "image": "assets/Fotos/Producto 1_Cat1.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-2",
+      "name": "Mazorcada",
+      "products": [
+        {
+          "name": "Mazorcada Media",
+          "description": "Maíz tierno, carne, chorizo, chapiñón, ensalada, papa, yuca, huevo de codorniz, pollo, queso y salchicha.",
+          "price": "$22.000",
+          "image": "assets/Fotos/Mazorcada Media.jpeg"
+        },
+        {
+          "name": "Mazorcada Grande",
+          "description": "Maíz tierno, carne, chorizo, chapiñón, ensalada, papa, yuca, huevo de codorniz, pollo, queso y salchicha",
+          "price": "$35.000",
+          "image": "assets/Fotos/Mazorcada Grande.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-3",
+      "name": "Salchipapa",
+      "products": [
+        {
+          "name": "Salchipapa sencilla",
+          "description": "Huevo de codorniz, Queso, Salchicha y papa",
+          "price": "$15.000",
+          "image": "assets/Fotos/Salchipapa sencilla.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-4",
+      "name": "Choripapa",
+      "products": [
+        {
+          "name": "Choripapa Sencilla",
+          "description": "Chorizo Santarrosano x2u, Papa a la francesa, Queso, ensalada y huevo de codorniz.",
+          "price": "$16.000",
+          "image": "assets/Fotos/Choripapa sencilla.jpeg"
+        },
+        {
+          "name": "Choripapa JACK'S",
+          "description": "Chorizo Santarrosano x2u, con porción de mazorcada, extraqueso y ensalada",
+          "price": "$22.000",
+          "image": "assets/Fotos/Choripapa JACK'S.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-5",
+      "name": "Pizzas",
+      "products": [
+        {
+          "name": "Pizza Mediana",
+          "description": "De un sabor o de dos sabores.",
+          "price": "$50.000",
+          "image": "assets/Fotos/Pizza Mediana.jpeg"
+        },
+        {
+          "name": "Porción Tradicional",
+          "description": "Carnes, Hawaiana, Mexicana, Ranchera, Pollo con champiñones y Tropical",
+          "price": "$8.000",
+          "image": "assets/Fotos/Porción Tradicional.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-6",
+      "name": "Hamburguesas",
+      "products": [
+        {
+          "name": "Hamburguesa Criolla",
+          "description": "Chorizo y hogao",
+          "price": "$15.000",
+          "image": "assets/Fotos/Hamburguesa Criolla.jpeg"
+        },
+        {
+          "name": "Hamburguesa Doble Carne",
+          "description": "Queso, huevo de codorniz",
+          "price": "$17.000",
+          "image": "assets/Fotos/Hamburguesa Doble Carne.jpeg"
+        },
+        {
+          "name": "Hamburguesa Mexicana",
+          "description": "Maíz tierno, Jalapeños",
+          "price": "$15.000",
+          "image": "assets/Fotos/Hamburguesa Mexicana.jpeg"
+        },
+        {
+          "name": "Hamburguesa Mixta",
+          "description": "Res-Pollo, Res-Cerdo, Cerdo-Pollo",
+          "price": "$19.000",
+          "image": "assets/Fotos/Hamburguesa Mixta.jpeg"
+        },
+        {
+          "name": "Hamburguesa Especial",
+          "description": "Doble carne, huevo de codorniz, tocineta, extraqueso",
+          "price": "$19.000",
+          "image": "assets/Fotos/Hamburguesa Especial.jpeg"
+        },
+        {
+          "name": "Hamburguesa Trijack's",
+          "description": "Carne de res, cerdo y pollo, tocineta, tres porciones de queso y huevo de codorniz",
+          "price": "$23.000",
+          "image": "assets/Fotos/Hamburguesa Trijack's.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-7",
+      "name": "Lasagna",
+      "products": [
+        {
+          "name": "Lasaña Pequeña",
+          "description": "Boloñesa o Pollo con Champiñones o Mixta",
+          "price": "$13.000",
+          "image": "assets/Fotos/Lasaña Pequeña.jpeg"
+        },
+        {
+          "name": "Lasaña Grande",
+          "description": "Boloñesa o Pollo con Champiñones o Mixta",
+          "price": "$20.000",
+          "image": "assets/Fotos/Lasaña Grande.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-8",
+      "name": "Perros",
+      "products": [
+        {
+          "name": "Perro Especial",
+          "description": "Tocineta, queso, y doble huevo de codorniz",
+          "price": "$14.000",
+          "image": "assets/Fotos/Perro Especial.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "categoria-9",
+      "name": "Calzonet",
+      "products": [
+        {
+          "name": "Calzonet",
+          "description": "Champiñon con Pollo, Jamón y Queso",
+          "price": "$17.500",
+          "image": "assets/Fotos/Calzonet.jpeg"
+        }
+      ]
+    }
+  ]
 }
