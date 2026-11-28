@@ -45,13 +45,13 @@ export async function isCurrentAdminSession(session, env) {
     } catch { return false; }
 }
 
-// Formato: pbkdf2$210000$base64url(salt)$base64url(hash). No acepta SHA-256 legado.
+// Formato: pbkdf2$100000$base64url(salt)$base64url(hash). No acepta SHA-256 legado.
 export async function comparePasswords(provided, stored) {
     if (typeof stored !== "string" || typeof provided !== "string") return false;
     const parts = stored.split("$");
     if (parts.length !== 4 || parts[0] !== "pbkdf2") return false;
     const iterations = Number(parts[1]);
-    if (!Number.isInteger(iterations) || iterations < 210000 || iterations > 1000000) return false;
+    if (!Number.isInteger(iterations) || iterations < 100000 || iterations > 1000000) return false;
     let salt, expected;
     try {
         salt = decodeBase64Url(parts[2]);
