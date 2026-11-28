@@ -60,6 +60,12 @@ export async function comparePasswords(provided, stored) {
         const derived = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, material, 256));
         let difference = derived.length ^ expected.length;
         for (let i = 0; i < derived.length; i++) difference |= derived[i] ^ expected[i];
+        console.log("DIAGNÓSTICO PBKDF2:", {
+            saltLength: salt.length,
+            expectedLength: expected.length,
+            derivedLength: derived.length,
+            difference
+        });
         return difference === 0;
     } catch { return false; }
 }
