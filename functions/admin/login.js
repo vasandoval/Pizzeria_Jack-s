@@ -60,54 +60,36 @@ export async function onRequestPost({ request, env }) {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !password || password.length > 1024) {
             return jsonResponse({ error: "Correo o contraseña incorrectos." }, 401);
         }
+        const genericFail = () => jsonResponse({ error: "Correo o contraseña incorrectos." }, 401);
         let users;
-
         try {
             users = JSON.parse(env.ADMIN_USERS || "{}");
         } catch {
-            return jsonResponse({ error: "DIAG-1" }, 500);
+            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
-
         if (!users || typeof users !== "object" || Array.isArray(users)) {
-            return jsonResponse({ error: "DIAG-1" }, 500);
+            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
 
         const allowed = String(env.ADMIN_EMAILS || "")
             .split(/[;,\s]+/)
             .map(v => v.trim().toLowerCase())
             .filter(Boolean);
+        if (!allowed.includes(email)) return genericFail();
 
-        if (!allowed.includes(email)) {
-            return jsonResponse({ error: "DIAG-2" }, 401);
-        }
-
-        const key = Object.keys(users).find(
-            v => v.toLowerCase() === email
-        );
-
-        if (!key) {
-            return jsonResponse({ error: "DIAG-3" }, 401);
-        }
+        const key = Object.keys(users).find(v => v.toLowerCase() === email);
+        if (!key) return genericFail();
 
         const stored = users[key];
+        if (typeof stored !== "string") return genericFail();
 
-        if (typeof stored !== "string") {
-            return jsonResponse({ error: "DIAG-4" }, 401);
+        let valid;
+        try {
+            valid = await comparePasswords(password, stored);
+        } catch {
+            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
-
-        const digest = await crypto.subtle.digest(
-            "SHA-256",
-            new TextEncoder().encode(stored)
-        );
-
-        const fingerprint = Array.from(new Uint8Array(digest))
-            .map(b => b.toString(16).padStart(2, "0"))
-            .join("")
-            .slice(0, 16);
-
-        if (!(await comparePasswords(password, stored))) {
-            return jsonResponse({ error: `DIAG-5:${fingerprint}` }, 401);
-        }
+        if (!valid) return genericFail();
         attempts.delete(ip);
         const token = await createSessionToken(email, env.SESSION_SECRET, stored);
         return jsonResponse({ success: true }, 200, { "Set-Cookie": sessionCookie(token) });

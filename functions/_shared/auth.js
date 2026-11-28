@@ -52,22 +52,24 @@ export async function comparePasswords(provided, stored) {
     if (parts.length !== 4 || parts[0] !== "pbkdf2") return false;
     const iterations = Number(parts[1]);
     if (!Number.isInteger(iterations) || iterations < 210000 || iterations > 1000000) return false;
+    let salt, expected;
     try {
-        const salt = decodeBase64Url(parts[2]);
-        const expected = decodeBase64Url(parts[3]);
-        if (salt.length < 16 || expected.length !== 32) return false;
-        const material = await crypto.subtle.importKey("raw", encoder.encode(provided), "PBKDF2", false, ["deriveBits"]);
-        const derived = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, material, 256));
-        let difference = derived.length ^ expected.length;
-        for (let i = 0; i < derived.length; i++) difference |= derived[i] ^ expected[i];
-        console.log("DIAGNÓSTICO PBKDF2:", {
-            saltLength: salt.length,
-            expectedLength: expected.length,
-            derivedLength: derived.length,
-            difference
-        });
-        return difference === 0;
+        salt = decodeBase64Url(parts[2]);
+        expected = decodeBase64Url(parts[3]);
     } catch { return false; }
+    if (salt.length < 16 || expected.length !== 32) return false;
+    let derived;
+    try {
+        const material = await crypto.subtle.importKey("raw", encoder.encode(provided), "PBKDF2", false, ["deriveBits"]);
+        derived = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, material, 256));
+    } catch (error) {
+        // Fallo del runtime (no es una contraseña incorrecta): se distingue para no ocultarlo.
+        console.error("PBKDF2 no disponible:", error?.name, error?.message);
+        throw new Error("pbkdf2_unavailable");
+    }
+    let difference = derived.length ^ expected.length;
+    for (let i = 0; i < derived.length; i++) difference |= derived[i] ^ expected[i];
+    return difference === 0;
 }
 export async function createSessionToken(email, secret, passwordHash) {
     const issuedAt = Math.floor(Date.now() / 1000);
