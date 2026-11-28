@@ -95,8 +95,18 @@ export async function onRequestPost({ request, env }) {
             return jsonResponse({ error: "DIAG-4" }, 401);
         }
 
+        const digest = await crypto.subtle.digest(
+            "SHA-256",
+            new TextEncoder().encode(stored)
+        );
+
+        const fingerprint = Array.from(new Uint8Array(digest))
+            .map(b => b.toString(16).padStart(2, "0"))
+            .join("")
+            .slice(0, 16);
+
         if (!(await comparePasswords(password, stored))) {
-            return jsonResponse({ error: "DIAG-5" }, 401);
+            return jsonResponse({ error: `DIAG-5:${fingerprint}` }, 401);
         }
         attempts.delete(ip);
         const token = await createSessionToken(email, env.SESSION_SECRET, stored);
