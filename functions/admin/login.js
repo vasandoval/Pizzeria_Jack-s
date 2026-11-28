@@ -86,8 +86,8 @@ export async function onRequestPost({ request, env }) {
         let valid;
         try {
             valid = await comparePasswords(password, stored);
-        } catch (e) {
-            return jsonResponse({ error: "TEMP-DIAG " + String(e?.message || "") }, 500);
+        } catch {
+            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
         if (!valid) return genericFail();
         attempts.delete(ip);

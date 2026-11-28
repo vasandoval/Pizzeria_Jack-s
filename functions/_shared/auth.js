@@ -65,7 +65,7 @@ export async function comparePasswords(provided, stored) {
     } catch (error) {
         // Fallo del runtime (no es una contraseña incorrecta): se distingue para no ocultarlo.
         console.error("PBKDF2 no disponible:", error?.name, error?.message);
-        throw new Error("pbkdf2_unavailable|" + (error?.name || "?") + "|it=" + iterations + "|" + String(error?.message || "").slice(0, 120));
+        throw new Error("pbkdf2_unavailable");
     }
     let difference = derived.length ^ expected.length;
     for (let i = 0; i < derived.length; i++) difference |= derived[i] ^ expected[i];
