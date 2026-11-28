@@ -60,9 +60,43 @@ export async function onRequestPost({ request, env }) {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !password || password.length > 1024) {
             return jsonResponse({ error: "Correo o contraseña incorrectos." }, 401);
         }
-        const stored = getAdminPassword(email, env);
-        if (!stored || !(await comparePasswords(password, stored))) {
-            return jsonResponse({ error: "Correo o contraseña incorrectos." }, 401);
+        let users;
+
+        try {
+            users = JSON.parse(env.ADMIN_USERS || "{}");
+        } catch {
+            return jsonResponse({ error: "DIAG-1" }, 500);
+        }
+
+        if (!users || typeof users !== "object" || Array.isArray(users)) {
+            return jsonResponse({ error: "DIAG-1" }, 500);
+        }
+
+        const allowed = String(env.ADMIN_EMAILS || "")
+            .split(/[;,\s]+/)
+            .map(v => v.trim().toLowerCase())
+            .filter(Boolean);
+
+        if (!allowed.includes(email)) {
+            return jsonResponse({ error: "DIAG-2" }, 401);
+        }
+
+        const key = Object.keys(users).find(
+            v => v.toLowerCase() === email
+        );
+
+        if (!key) {
+            return jsonResponse({ error: "DIAG-3" }, 401);
+        }
+
+        const stored = users[key];
+
+        if (typeof stored !== "string") {
+            return jsonResponse({ error: "DIAG-4" }, 401);
+        }
+
+        if (!(await comparePasswords(password, stored))) {
+            return jsonResponse({ error: "DIAG-5" }, 401);
         }
         attempts.delete(ip);
         const token = await createSessionToken(email, env.SESSION_SECRET, stored);
