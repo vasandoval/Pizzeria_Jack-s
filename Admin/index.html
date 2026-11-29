@@ -1,13 +1,182 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administración | Pizzería JACK'S</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Administración | Pizzería JACK'S</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
 </head>
-<body><main class="contenedor">
-<header class="encabezado"><div><p class="etiqueta">PIZZERÍA JACK'S</p><h1>Panel de administración</h1><p class="descripcion">Administra la información de tu pizzería.</p></div><button type="button" id="cerrarSesion" class="boton-secundario">Cerrar sesión</button></header>
-<section class="aviso"><strong>Área privada</strong><p>Los cambios se guardan en GitHub y Cloudflare Pages inicia una nueva publicación. La página pública leerá el menú actualizado desde menu.json.</p></section>
-<section class="tarjeta"><div class="titulo-tarjeta"><div><h2>Información general</h2><p>Archivo: data/site.json. Conserva todas las propiedades existentes.</p></div><button type="button" id="recargarSite" class="boton-secundario">Recargar</button></div><textarea id="editorSite" spellcheck="false" aria-label="Información general en formato JSON" placeholder="Cargando información..."></textarea><div class="acciones"><span id="estadoSite" role="status"></span><button type="button" id="guardarSite">Guardar información</button></div></section>
-<section class="tarjeta"><div class="titulo-tarjeta"><div><h2>Menú, categorías y productos</h2><p>Archivo: data/menu.json. Edita los productos con formularios.</p></div><button type="button" id="recargarMenu" class="boton-secundario">Recargar</button></div>
-<div id="editorMenu" class="editor-menu"><p>Cargando menú...</p></div><div class="acciones"><span id="estadoMenu" role="status"></span><button type="button" id="guardarMenu">Guardar menú</button></div></section>
-<footer><p>Panel privado de Pizzería JACK'S</p><a href="/">Volver a la página principal</a></footer></main></body></html>
+
+<body>
+
+    <main class="contenedor">
+
+        <!-- ENCABEZADO -->
+        <header class="encabezado">
+
+            <div>
+                <p class="etiqueta">PIZZERÍA JACK'S</p>
+
+                <h1>Panel de administración</h1>
+
+                <p class="descripcion">
+                    Cambia los textos, precios y fotos de tu página.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="cerrarSesion"
+                class="boton-secundario">
+                Cerrar sesión
+            </button>
+
+        </header>
+
+
+        <!-- AVISO -->
+        <section class="aviso" aria-label="Información importante">
+
+            <strong>Importante</strong>
+
+            <p>
+                Después de pulsar «Guardar», los cambios aparecerán
+                en la página en aproximadamente 1 o 2 minutos.
+
+                Si cambias una foto, guarda también la sección
+                donde la utilizaste.
+            </p>
+
+        </section>
+
+
+        <!-- INFORMACIÓN DEL SITIO -->
+        <section class="tarjeta">
+
+            <div class="titulo-tarjeta">
+
+                <div>
+                    <h2>Información del sitio</h2>
+
+                    <p>
+                        Datos del negocio, portada, combos
+                        y datos de contacto.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="recargarSite"
+                    class="boton-secundario">
+                    Volver a cargar
+                </button>
+
+            </div>
+
+            <div
+                id="editorSite"
+                class="editor"
+                aria-live="polite"
+                aria-busy="true">
+
+                <p class="cargando">
+                    Cargando información...
+                </p>
+
+            </div>
+
+            <div class="acciones">
+
+                <span
+                    id="estadoSite"
+                    role="status"
+                    aria-live="polite">
+                </span>
+
+                <button
+                    type="button"
+                    id="guardarSite">
+                    Guardar información
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENÚ -->
+        <section class="tarjeta">
+
+            <div class="titulo-tarjeta">
+
+                <div>
+                    <h2>Menú</h2>
+
+                    <p>
+                        Categorías, productos, precios y fotos.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="recargarMenu"
+                    class="boton-secundario">
+                    Volver a cargar
+                </button>
+
+            </div>
+
+            <div
+                id="editorMenu"
+                class="editor"
+                aria-live="polite"
+                aria-busy="true">
+
+                <p class="cargando">
+                    Cargando menú...
+                </p>
+
+            </div>
+
+            <div class="acciones">
+
+                <span
+                    id="estadoMenu"
+                    role="status"
+                    aria-live="polite">
+                </span>
+
+                <button
+                    type="button"
+                    id="guardarMenu">
+                    Guardar menú
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+
+            <p>Panel privado de Pizzería JACK'S</p>
+
+            <a href="/">
+                Volver a la página principal
+            </a>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

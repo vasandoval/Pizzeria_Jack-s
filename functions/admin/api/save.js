@@ -116,7 +116,14 @@ export async function onRequestPost({ request, env }) {
 
     try {
         const current = await getGitHubFile(config, path, env.GITHUB_BRANCH);
-        if (current.response) return jsonResponse({ error: "No se pudo consultar la versión actual del archivo en GitHub." }, 502);
+        if (current.response) {
+            const code = current.response.status;
+            const reason = code === 401 ? "el token de GitHub no es válido o venció"
+                : code === 403 ? "el token de GitHub no tiene los permisos necesarios"
+                : code === 404 ? "el token de GitHub no tiene acceso a este repositorio o el archivo no existe"
+                : `GitHub respondió con el código ${code}`;
+            return jsonResponse({ error: `No se pudo consultar el archivo en GitHub: ${reason}. Avisa a quien administra el sitio.` }, 502);
+        }
         if (current.invalid) return jsonResponse({ error: "No se pudo verificar la versión actual del archivo." }, 502);
         if (current.sha !== payload.expectedSha) {
             return jsonResponse({ error: "El archivo cambió en GitHub desde que lo cargaste. Recarga la información y vuelve a aplicar tus cambios para evitar sobrescribir trabajo reciente." }, 409);
@@ -139,6 +146,9 @@ export async function onRequestPost({ request, env }) {
             }
             if (saved.status === 422) {
                 return jsonResponse({ error: "GitHub rechazó la actualización (HTTP 422). Revisa la rama configurada, sus reglas de protección y los permisos del token." }, 502);
+            }
+            if (saved.status === 401 || saved.status === 403) {
+                return jsonResponse({ error: "No se pudo guardar: falta permiso de escritura en GitHub. Avisa a quien administra el sitio." }, 502);
             }
             return jsonResponse({ error: `GitHub no pudo guardar los cambios (HTTP ${saved.status}).` }, 502);
         }
