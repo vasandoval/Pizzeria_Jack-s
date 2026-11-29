@@ -1284,6 +1284,52 @@ html {
     }
 }
 
+
+/* ========================================
+   BOTÓN WHATSAPP: COMPUTADOR Y CELULAR
+======================================== */
+
+/* Computadores: mostrar texto */
+.boton-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.icono-whatsapp {
+    display: none;
+}
+
+/* Celulares: mostrar solamente el icono */
+@media (max-width: 600px) {
+    .boton-whatsapp {
+        background: transparent;
+        color: #25D366;
+        padding: 6px;
+        border-radius: 50%;
+        min-width: 42px;
+        min-height: 42px;
+        justify-content: center;
+    }
+
+    .boton-whatsapp .texto-boton-whatsapp {
+        display: none;
+    }
+
+    .boton-whatsapp .texto-boton-whatsapp::after {
+        content: none;
+    }
+
+    .boton-whatsapp .icono-whatsapp {
+        display: block;
+        width: 30px;
+        height: 30px;
+        fill: currentColor;
+    }
+}
+
+
 /* Ajustes para celulares */
 
 @media (max-width: 600px) {
