@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const editors = { menu: $("editorMenu"), fotos: $("editorFotos"), combos: $("editorCombos"), sobre: $("editorSobre"), inicio: $("editorInicio") };
 const statuses = { menu: $("estado-menu"), fotos: $("estado-fotos"), combos: $("estado-combos"), sobre: $("estado-sobre"), inicio: $("estado-inicio") };
-const MAX_COMBOS = 4; // La página de inicio tiene 4 espacios para combos.
+const MAX_COMBOS = 8;
 
 let siteData = null;
 let menuData = null;
@@ -33,6 +33,18 @@ function crear(tag, props = {}, text = "") {
 function mostrarEstado(element, message, tipo = "") {
     element.textContent = message;
     element.className = tipo;
+    // Si hay un error, se acerca a la vista para que no pase desapercibido.
+    if (tipo === "error" && message) element.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+// Después de añadir un elemento nuevo, se lleva la vista y el cursor a su primer campo.
+function enfocarUltimo(contenedor, selector) {
+    const elementos = contenedor.querySelectorAll(selector);
+    const ultimo = elementos[elementos.length - 1];
+    if (!ultimo) return;
+    const campoNuevo = ultimo.querySelector("input[type=text], textarea");
+    ultimo.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (campoNuevo) campoNuevo.focus({ preventScroll: true });
 }
 
 function marcarCambio(tipo) {
@@ -209,7 +221,7 @@ function dibujarInicio() {
 function dibujarCombos() {
     const d = prepararSite();
     const box = editors.combos; box.replaceChildren();
-    box.append(crear("p", { className: "descripcion" }, `La página de inicio muestra hasta ${MAX_COMBOS} combos.`));
+    box.append(crear("p", { className: "descripcion" }, "La página de inicio muestra todos los combos que añadas aquí."));
     d.home.combos.forEach((combo, i) => {
         const caja = crear("div", { className: "elemento" });
         caja.append(
@@ -235,6 +247,8 @@ function dibujarCombos() {
         agregar.addEventListener("click", () => {
             d.home.combos.push({ image: "", category: "", name: "", description: "", price: "" });
             marcarCambio("site"); dibujarCombos();
+            enfocarUltimo(editors.combos, ".elemento");
+            mostrarEstado(statuses.combos, "Combo añadido al final de la lista. Complétalo y pulsa “Guardar combos”.");
         });
         box.append(agregar);
     }
@@ -350,7 +364,12 @@ function dibujarMenu() {
             row.append(remove); section.append(row);
         });
         const add = crear("button", { type: "button", className: "boton-secundario boton-pequeno" }, "Añadir producto");
-        add.addEventListener("click", () => { category.products.push({ name: "", description: "", price: "", image: "" }); marcarCambio("menu"); dibujarMenu(); });
+        add.addEventListener("click", () => {
+            category.products.push({ name: "", description: "", price: "", image: "" });
+            marcarCambio("menu"); dibujarMenu();
+            enfocarUltimo(editors.menu.querySelectorAll(".categoria-admin")[ci], ".elemento");
+            mostrarEstado(statuses.menu, `Producto añadido al final de “${category.name}”. Complétalo y pulsa “Guardar menú”.`);
+        });
         section.append(add); box.append(section);
     });
     const addCategory = crear("button", { type: "button", className: "agregar-categoria boton-secundario" }, "Añadir categoría");
@@ -360,6 +379,8 @@ function dibujarMenu() {
         while (used.has(id)) id = `categoria-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
         menuData.categories.push({ id, name: "Nueva categoría", products: [] });
         marcarCambio("menu"); dibujarMenu();
+        enfocarUltimo(editors.menu, ".categoria-admin");
+        mostrarEstado(statuses.menu, "Categoría añadida al final. Ponle nombre, añade productos y pulsa “Guardar menú”.");
     });
     box.append(addCategory);
 }

@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
         try {
             users = parseAdminUsers(env.ADMIN_USERS);
         } catch {
-            return jsonResponse({ error: "TEMP-DIAG E: ADMIN_USERS no se pudo leer como JSON (tipo de variable: " + typeof env.ADMIN_USERS + ")" }, 500);
+            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
         if (!users || typeof users !== "object" || Array.isArray(users)) {
             return jsonResponse({ error: "Error de configuración del servidor." }, 500);
@@ -75,21 +75,21 @@ export async function onRequestPost({ request, env }) {
             .split(/[;,\s]+/)
             .map(v => v.trim().toLowerCase())
             .filter(Boolean);
-        if (!allowed.includes(email)) return jsonResponse({ error: "TEMP-DIAG A: ese usuario no está en ADMIN_EMAILS" }, 401);
+        if (!allowed.includes(email)) return genericFail();
 
         const key = Object.keys(users).find(v => v.toLowerCase() === email);
-        if (!key) return jsonResponse({ error: "TEMP-DIAG B: ese usuario está en ADMIN_EMAILS pero no es una clave de ADMIN_USERS" }, 401);
+        if (!key) return genericFail();
 
         const stored = users[key];
-        if (typeof stored !== "string") return jsonResponse({ error: "TEMP-DIAG C: el valor del usuario en ADMIN_USERS no es texto" }, 401);
+        if (typeof stored !== "string") return genericFail();
 
         let valid;
         try {
             valid = await comparePasswords(password, stored);
         } catch {
-            return jsonResponse({ error: "TEMP-DIAG G: falló PBKDF2 en Cloudflare (iteraciones del hash: " + String(stored.split("$")[1]) + ")" }, 500);
+            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
-        if (!valid) return jsonResponse({ error: "TEMP-DIAG D: usuario correcto, la contraseña no coincide con el hash (iteraciones del hash: " + String(stored.split("$")[1]) + ")" }, 401);
+        if (!valid) return genericFail();
         attempts.delete(ip);
         const token = await createSessionToken(email, env.SESSION_SECRET, stored);
         return jsonResponse({ success: true }, 200, { "Set-Cookie": sessionCookie(token) });

@@ -1,7 +1,4 @@
-
-// ==========================================
 // CONFIGURACIÓN Y CARGA DE DATOS
-// ==========================================
 
 async function cargarDatos() {
     try {
@@ -24,9 +21,9 @@ async function cargarDatos() {
 }
 
 
-// ==========================================
+
 // FUNCIONES AUXILIARES
-// ==========================================
+
 
 function colocarTexto(elemento, texto) {
     if (elemento && texto !== undefined && texto !== null && texto !== "") {
@@ -60,9 +57,9 @@ function colocarWhatsApp(numero) {
 }
 
 
-// ==========================================
+
 // INFORMACIÓN GENERAL DE LA PIZZERÍA
-// ==========================================
+
 
 function cargarInformacionGeneral(datos) {
     const marca = datos.brand;
@@ -107,9 +104,9 @@ function colocarEnlace(elemento, enlace) {
 }
 
 
-// ==========================================
+
 // PÁGINA DE INICIO
-// ==========================================
+
 
 function cargarInicio(inicio) {
     if (!inicio) return;
@@ -122,9 +119,9 @@ function cargarInicio(inicio) {
 }
 
 
-// ==========================================
+
 // SECCIÓN HERO
-// ==========================================
+
 
 function cargarHero(hero) {
     if (!hero) return;
@@ -149,9 +146,9 @@ function cargarHero(hero) {
 }
 
 
-// ==========================================
+
 // ESTADÍSTICAS
-// ==========================================
+
 
 function cargarEstadisticas(estadisticas) {
     if (!Array.isArray(estadisticas)) return;
@@ -169,9 +166,9 @@ function cargarEstadisticas(estadisticas) {
 }
 
 
-// ==========================================
+
 // PRODUCTO DESTACADO
-// ==========================================
+
 
 function cargarProductoDestacado(producto) {
     if (!producto) return;
@@ -208,14 +205,26 @@ function cargarProductoDestacado(producto) {
 }
 
 
-// ==========================================
+
 // COMBOS
-// ==========================================
+
 
 function cargarCombos(combos) {
     if (!Array.isArray(combos)) return;
 
-    const tarjetas = document.querySelectorAll(".combo-card");
+    const tarjetas = Array.from(document.querySelectorAll(".combo-card"));
+
+    if (tarjetas.length === 0 || combos.length === 0) return;
+
+    // Si hay más combos que tarjetas en el HTML, se crean copias de la última.
+    while (tarjetas.length < combos.length) {
+        const copia = tarjetas[tarjetas.length - 1].cloneNode(true);
+        tarjetas[tarjetas.length - 1].after(copia);
+        tarjetas.push(copia);
+    }
+
+    // Si hay menos combos que tarjetas, se quitan las que sobran.
+    tarjetas.splice(combos.length).forEach(tarjeta => tarjeta.remove());
 
     combos.forEach((combo, indice) => {
         const tarjeta = tarjetas[indice];
@@ -261,9 +270,9 @@ function cargarCombos(combos) {
 }
 
 
-// ==========================================
+
 // HISTORIA
-// ==========================================
+
 
 function cargarHistoria(historia) {
     if (!historia) return;
@@ -286,9 +295,7 @@ function cargarHistoria(historia) {
 }
 
 
-// ==========================================
 // INFORMACIÓN DE CONTACTO EN EL FOOTER
-// ==========================================
 
 function cargarContacto(contacto) {
     if (!contacto) return;
@@ -315,9 +322,7 @@ function cargarContacto(contacto) {
 }
 
 
-// ==========================================
 // PÁGINA SOBRE NOSOTROS
-// ==========================================
 
 function cargarSobreNosotros(sobre) {
     if (!sobre || !document.querySelector(".nosotros-historia")) return;
@@ -355,8 +360,6 @@ function cargarSobreNosotros(sobre) {
 }
 
 
-// ==========================================
 // INICIAR CARGA
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", cargarDatos);
