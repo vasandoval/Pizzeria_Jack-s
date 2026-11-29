@@ -1313,3 +1313,153 @@ html {
         font-size: 12px;
     }
 }
+
+
+/* ===== CORRECCIONES RESPONSIVE PARA CELULARES ===== */
+@media (max-width: 900px) {
+    /* Las páginas internas deben apilar sus columnas en tablet y móvil. */
+    .contacto-grid,
+    .nosotros-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contacto-grid {
+        gap: 24px;
+    }
+
+    .nosotros-grid {
+        gap: 24px;
+    }
+
+    .mision-vision {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contacto-info,
+    .contacto-form,
+    .nosotros-imagen,
+    .nosotros-texto {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .contacto-embed iframe {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .contacto-grid {
+        padding-top: 20px;
+        padding-bottom: 32px;
+    }
+
+    .nosotros-grid {
+        padding: 20px;
+    }
+
+    .nosotros-imagen {
+        aspect-ratio: 16 / 10;
+    }
+
+    .nosotros-texto h2 {
+        font-size: 36px;
+        line-height: 1.08;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .nosotros-texto p,
+    .info-card p {
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .contacto-form {
+        padding: 20px;
+    }
+
+    .contacto-form h2 {
+        font-size: 30px;
+        line-height: 1.1;
+    }
+
+    .contacto-embed iframe {
+        min-height: 700px;
+    }
+
+    .info-card {
+        align-items: flex-start;
+    }
+
+    .info-card > div {
+        min-width: 0;
+    }
+}
+
+/* ===== MENU PUBLICO RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .productos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .menu-categorias {
+        top: 80px;
+        margin-left: -20px;
+        margin-right: -20px;
+        padding: 12px 20px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+    }
+
+    .categoria {
+        scroll-margin-top: 150px;
+    }
+}
+
+@media (max-width: 600px) {
+    .productos-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .categoria {
+        padding-top: 32px;
+        scroll-margin-top: 140px;
+    }
+
+    .categoria-titulo {
+        font-size: 32px;
+        line-height: 1.1;
+        margin-bottom: 18px;
+        padding-left: 12px;
+    }
+
+    .producto-imagen {
+        aspect-ratio: 16 / 9;
+    }
+
+    .producto-contenido {
+        padding: 16px;
+    }
+
+    .producto-contenido h3 {
+        font-size: 25px;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    .producto-contenido p {
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: break-word;
+    }
+
+    .producto-precio {
+        font-size: 26px;
+    }
+}
