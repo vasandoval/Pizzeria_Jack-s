@@ -23,6 +23,9 @@ img {
     display: block;
 }
 
+/*ELEMENTOS COMPARTIDOS: ENCABEZADO Y NAVEGACIÓN
+Se utilizan en index, menú, contacto y sobre nosotros */
+
 /* HEADER */
 
 .header {
@@ -107,6 +110,7 @@ img {
     gap: 16px;
 }
 
+/* ESTILOS DEL BOTÓN DE WHATSAPP (COMPARTIDO) */
 .boton-whatsapp {
     background-color: #D4A359;
     color: #1A140E;
@@ -127,6 +131,8 @@ img {
     align-items: center;
     justify-content: center;
 }
+
+/* INDEX*/
 
 /* CONTENIDO PRINCIPAL */
 
@@ -718,6 +724,9 @@ main {
     white-space: nowrap;
 }
 
+/* PIE DE PÁGINA Y REDES SOCIALES
+   Instagram, Facebook y enlaces sociales (.redes)*/
+
 /* FOOTER */
 
 footer {
@@ -788,6 +797,8 @@ footer {
     border-radius: 8px;
     font-size: 14px;
 }
+
+/* RESPONSIVE DE LA PÁGINA DE INICIO*/
 
 /* RESPONSIVE */
 
@@ -871,7 +882,7 @@ footer {
 
 
 
-/* ===== PÁGINAS INTERNAS ===== */
+/* PÁGINAS INTERNAS*/
 
 html {
     scroll-behavior: smooth;
@@ -976,7 +987,7 @@ html {
     padding-bottom: 48px;
 }
 
-/* MENÚ */
+/* MENU - CATÁLOGO Y PRODUCTOS */
 
 .menu-categorias {
     position: sticky;
@@ -1080,7 +1091,7 @@ html {
     font-size: 28px;
 }
 
-/* CONTACTO */
+/* CONTACTO - FORMULARIO E INFORMACIÓN */
 
 .contacto-grid {
     display: grid;
@@ -1220,7 +1231,9 @@ html {
 }
 
 
-/* ===== MENU DE NAVEGACION MOVIL ===== */
+/* RESPONSIVE Y COMPONENTES MÓVILES COMPARTIDOS */
+
+/* MENU DE NAVEGACION MOVIL */
 
 .header-contenido {
     position: relative;
@@ -1285,9 +1298,7 @@ html {
 }
 
 
-/* ========================================
-   BOTÓN WHATSAPP: COMPUTADOR Y CELULAR
-======================================== */
+/* BOTÓN WHATSAPP: COMPUTADOR Y CELULAR */
 
 /* Computadores: mostrar texto */
 .boton-whatsapp {
@@ -1361,7 +1372,7 @@ html {
 }
 
 
-/* ===== CORRECCIONES RESPONSIVE PARA CELULARES ===== */
+/* RESPONSIVE DE SOBRE-NOSOTROS Y CONTACTO*/
 @media (max-width: 900px) {
     /* Las páginas internas deben apilar sus columnas en tablet y móvil. */
     .contacto-grid,
@@ -1445,7 +1456,7 @@ html {
     }
 }
 
-/* ===== MENU PUBLICO RESPONSIVE ===== */
+/* RESPONSIVE DE MENU*/
 @media (max-width: 900px) {
     .productos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
