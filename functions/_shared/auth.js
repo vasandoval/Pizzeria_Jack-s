@@ -17,9 +17,18 @@ function decodeBase64Url(value) {
 async function getSigningKey(secret) {
     return crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
+// ADMIN_USERS puede llegar como texto JSON (variable de tipo Texto/Secreto) o ya como objeto (tipo JSON de Cloudflare).
+export function parseAdminUsers(raw) {
+    let value = raw ?? "{}";
+    if (typeof value === "string") {
+        value = JSON.parse(value.trim() || "{}");
+        if (typeof value === "string") value = JSON.parse(value); // por si quedó entre comillas de más
+    }
+    return value;
+}
 export function getAdminPassword(email, env) {
     try {
-        const users = JSON.parse(env.ADMIN_USERS || "{}");
+        const users = parseAdminUsers(env.ADMIN_USERS);
         const normalized = email.trim().toLowerCase();
         const allowed = String(env.ADMIN_EMAILS || "").split(/[;,\s]+/).map(v => v.trim().toLowerCase()).filter(Boolean);
         if (!allowed.includes(normalized)) return null;
