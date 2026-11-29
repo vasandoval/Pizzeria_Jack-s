@@ -75,13 +75,13 @@ export async function onRequestPost({ request, env }) {
             .split(/[;,\s]+/)
             .map(v => v.trim().toLowerCase())
             .filter(Boolean);
-        if (!allowed.includes(email)) return genericFail();
+        if (!allowed.includes(email)) return jsonResponse({ error: "TEMP-DIAG A: ese usuario no está en ADMIN_EMAILS" }, 401);
 
         const key = Object.keys(users).find(v => v.toLowerCase() === email);
-        if (!key) return genericFail();
+        if (!key) return jsonResponse({ error: "TEMP-DIAG B: ese usuario está en ADMIN_EMAILS pero no es una clave de ADMIN_USERS" }, 401);
 
         const stored = users[key];
-        if (typeof stored !== "string") return genericFail();
+        if (typeof stored !== "string") return jsonResponse({ error: "TEMP-DIAG C: el valor del usuario en ADMIN_USERS no es texto" }, 401);
 
         let valid;
         try {
@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env }) {
         } catch {
             return jsonResponse({ error: "Error de configuración del servidor." }, 500);
         }
-        if (!valid) return genericFail();
+        if (!valid) return jsonResponse({ error: "TEMP-DIAG D: usuario correcto, la contraseña no coincide con el hash (iteraciones del hash: " + String(stored.split("$")[1]) + ")" }, 401);
         attempts.delete(ip);
         const token = await createSessionToken(email, env.SESSION_SECRET, stored);
         return jsonResponse({ success: true }, 200, { "Set-Cookie": sessionCookie(token) });
