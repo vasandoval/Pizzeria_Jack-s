@@ -16,7 +16,10 @@
       "image": ""
     },
     "stats": [],
-    "featuredProduct": {},
+    "featuredProduct": {
+      "name": "SALCHI",
+      "price": "15.500"
+    },
     "combos": [
       {
         "image": "assets/Fotos/Combo Ham Sencilla.jpeg",
