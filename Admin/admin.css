@@ -1,6 +1,7 @@
 
 /* ========================================
-   CONFIGURACIÓN GENERAL
+   ESTILOS DEL PANEL DE ADMINISTRACIÓN
+   Identidad visual de Pizzería JACK'S
 ======================================== */
 
 * {
@@ -10,10 +11,11 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f3ef;
-    color: #292321;
-    line-height: 1.5;
+    font-family: 'Open Sans', Arial, sans-serif;
+    background: #181615;
+    color: #F8F6F4;
+    line-height: 1.45;
+    min-height: 100vh;
 }
 
 .contenedor {
@@ -22,9 +24,7 @@ body {
     margin: 32px auto;
 }
 
-/* ========================================
-   ENCABEZADO
-======================================== */
+/* ENCABEZADO */
 
 .encabezado {
     display: flex;
@@ -39,48 +39,58 @@ body {
 }
 
 .etiqueta {
-    color: #8b273e;
-    font-size: 13px;
+    color: #D4A359;
+    font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
     margin-bottom: 8px;
 }
 
+h1, h2, h3 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
 h1 {
-    font-size: 30px;
+    font-size: 44px;
+    line-height: 1.05;
     margin-bottom: 6px;
+    color: #F8F6F4;
 }
 
 .descripcion {
-    color: #6b625d;
+    color: #D1CAC4;
 }
 
-/* ========================================
-   AVISOS
-======================================== */
+/* AVISOS */
 
 .aviso {
-    background: #f0e5df;
-    border-left: 4px solid #8b273e;
+    background: #23201E;
+    border: 1px solid #3B3532;
+    border-left: 4px solid #D4A359;
     padding: 16px 18px;
     margin-bottom: 22px;
-    border-radius: 5px;
+    border-radius: 8px;
+}
+
+.aviso strong {
+    color: #D4A359;
 }
 
 .aviso p {
     margin-top: 5px;
-    color: #4f4540;
+    color: #D1CAC4;
     line-height: 1.5;
 }
 
-/* ========================================
-   TARJETAS
-======================================== */
+/* TARJETAS */
 
 .tarjeta {
-    background: #fff;
-    border: 1px solid #e6ded9;
-    border-radius: 10px;
+    background: #23201E;
+    border: 1px solid #3B3532;
+    border-radius: 14px;
     padding: 24px;
     margin-bottom: 24px;
     min-width: 0;
@@ -95,30 +105,29 @@ h1 {
 }
 
 h2 {
-    font-size: 21px;
+    font-size: 30px;
+    line-height: 1.1;
     margin-bottom: 4px;
-    color: #292321;
+    color: #F8F6F4;
 }
 
 .titulo-tarjeta p {
-    color: #6b625d;
+    color: #D1CAC4;
     font-size: 14px;
 }
 
 .cargando {
-    color: #6b625d;
+    color: #D1CAC4;
     padding: 10px 0;
 }
 
-/* ========================================
-   SECCIONES DESPLEGABLES
-======================================== */
+/* SECCIONES DESPLEGABLES */
 
 details.seccion {
-    border: 1px solid #e6ded9;
-    border-radius: 8px;
+    border: 1px solid #3B3532;
+    border-radius: 10px;
     margin-bottom: 12px;
-    background: #fff;
+    background: #181615;
     overflow: hidden;
 }
 
@@ -127,20 +136,21 @@ details.seccion > summary {
     padding: 14px 16px;
     font-weight: bold;
     font-size: 16px;
-    color: #292321;
+    color: #F8F6F4;
     list-style-position: inside;
 }
 
 details.seccion > summary small {
     display: block;
     font-weight: normal;
-    color: #6b625d;
+    color: #D1CAC4;
     font-size: 13px;
     margin: 3px 0 0 18px;
 }
 
 details.seccion[open] > summary {
-    border-bottom: 1px solid #e6ded9;
+    border-bottom: 1px solid #3B3532;
+    color: #D4A359;
 }
 
 .seccion-cuerpo {
@@ -150,27 +160,26 @@ details.seccion[open] > summary {
     min-width: 0;
 }
 
-/* ========================================
-   CAMPOS Y FORMULARIOS
-======================================== */
+/* CAMPOS */
 
 label.campo {
     display: block;
     min-width: 0;
 }
 
-label.campo > span {
+label.campo > span,
+.campo > span {
     display: block;
     margin-bottom: 6px;
     font-size: 14px;
     font-weight: bold;
-    color: #292321;
+    color: #F8F6F4;
 }
 
 label.campo small {
     display: block;
     margin-top: 5px;
-    color: #6b625d;
+    color: #D1CAC4;
     font-size: 12px;
 }
 
@@ -183,13 +192,18 @@ textarea,
 select {
     width: 100%;
     min-width: 0;
-    padding: 11px 12px;
-    border: 1px solid #cfc5be;
-    border-radius: 6px;
-    background: #fff;
-    color: #292321;
+    padding: 12px;
+    border: 1px solid #3B3532;
+    border-radius: 7px;
+    background: #181615;
+    color: #F8F6F4;
     font: inherit;
     font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8d847e;
 }
 
 textarea {
@@ -203,27 +217,25 @@ textarea:focus,
 select:focus,
 button:focus-visible,
 summary:focus-visible {
-    outline: 2px solid #8b273e;
+    outline: 2px solid #D4A359;
     outline-offset: 2px;
 }
 
 input:disabled,
 textarea:disabled,
 select:disabled {
-    background: #f0eae6;
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* ========================================
-   BOTONES
-======================================== */
+/* BOTONES */
 
 button {
     border: none;
-    border-radius: 6px;
-    padding: 12px 18px;
+    border-radius: 8px;
+    padding: 12px 20px;
     min-height: 44px;
-    background: #8b273e;
+    background: #C41E3A;
     color: #fff;
     font: inherit;
     font-size: 15px;
@@ -233,7 +245,7 @@ button {
 }
 
 button:hover {
-    background: #6f1e32;
+    background: #a81931;
 }
 
 button:disabled {
@@ -242,22 +254,22 @@ button:disabled {
 }
 
 .boton-secundario {
-    background: #eee7e2;
-    color: #443a36;
+    background: #D4A359;
+    color: #1A140E;
 }
 
 .boton-secundario:hover {
-    background: #e1d6ce;
+    background: #c4934a;
 }
 
 .boton-peligro {
-    background: #fff;
-    color: #a12535;
-    border: 1px solid #d9a5ac;
+    background: transparent;
+    color: #ff9aa8;
+    border: 1px solid #7a2a37;
 }
 
 .boton-peligro:hover {
-    background: #fbeceb;
+    background: #3a1a20;
 }
 
 .boton-pequeno {
@@ -266,9 +278,7 @@ button:disabled {
     font-size: 14px;
 }
 
-/* ========================================
-   ACCIONES Y ESTADOS
-======================================== */
+/* ACCIONES Y ESTADOS */
 
 .acciones {
     display: flex;
@@ -280,36 +290,37 @@ button:disabled {
 
 .acciones span {
     font-size: 14px;
-    color: #4f4540;
+    color: #D1CAC4;
 }
 
 .acciones span.ok {
-    color: #1d6b3a;
+    color: #8fd9a8;
     font-weight: bold;
 }
 
 .acciones span.error {
-    color: #a12535;
+    color: #ffb5b5;
     font-weight: bold;
 }
 
-/* ========================================
-   ELEMENTOS REPETIDOS
-======================================== */
+/* ELEMENTOS REPETIDOS */
 
 .elemento {
-    border: 1px solid #e6ded9;
-    border-radius: 8px;
+    border: 1px solid #3B3532;
+    border-radius: 10px;
     padding: 14px;
-    background: #fcfaf8;
+    background: #1f1c1a;
     display: grid;
     gap: 12px;
     min-width: 0;
 }
 
 .elemento-titulo {
-    font-weight: bold;
-    color: #8b273e;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #D4A359;
+    text-transform: uppercase;
 }
 
 .dos-columnas {
@@ -319,14 +330,19 @@ button:disabled {
 }
 
 .categoria-admin {
-    border: 1px solid #d9cfc8;
-    border-radius: 10px;
+    border: 1px solid #3B3532;
+    border-radius: 12px;
     padding: 16px;
     margin-bottom: 18px;
     display: grid;
     gap: 14px;
-    background: #fff;
+    background: #181615;
     min-width: 0;
+}
+
+.categoria-admin h3 {
+    font-size: 24px;
+    color: #D4A359;
 }
 
 .categoria-cabecera {
@@ -340,14 +356,7 @@ button:disabled {
     width: 100%;
 }
 
-.categoria-admin h3 {
-    font-size: 17px;
-    color: #8b273e;
-}
-
-/* ========================================
-   IMÁGENES
-======================================== */
+/* IMÁGENES */
 
 .imagen-campo {
     display: grid;
@@ -362,13 +371,13 @@ button:disabled {
     height: 72px;
     max-width: 100%;
     border-radius: 6px;
-    border: 1px solid #d9cfc8;
-    background: #eee7e2;
+    border: 1px solid #3B3532;
+    background: #23201E;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #6b625d;
+    color: #D1CAC4;
     font-size: 12px;
     text-align: center;
 }
@@ -391,11 +400,11 @@ button:disabled {
 .imagen-campo .estado-imagen {
     flex-basis: 100%;
     font-size: 13px;
-    color: #4f4540;
+    color: #D1CAC4;
 }
 
 .imagen-campo .estado-imagen.error {
-    color: #a12535;
+    color: #ffb5b5;
     font-weight: bold;
 }
 
@@ -408,9 +417,7 @@ button:disabled {
     white-space: nowrap;
 }
 
-/* ========================================
-   PESTAÑAS
-======================================== */
+/* PESTAÑAS */
 
 .pestanas {
     display: flex;
@@ -420,31 +427,29 @@ button:disabled {
 }
 
 .pestana {
-    background: #fff;
-    color: #443a36;
-    border: 1px solid #d9cfc8;
+    background: #23201E;
+    color: #F8F6F4;
+    border: 1px solid #3B3532;
     padding: 10px 16px;
     min-height: 44px;
     font-size: 14px;
 }
 
 .pestana:hover {
-    background: #f0e5df;
+    background: #2d2926;
 }
 
 .pestana[aria-selected="true"] {
-    background: #8b273e;
-    color: #fff;
-    border-color: #8b273e;
+    background: #D4A359;
+    color: #1A140E;
+    border-color: #D4A359;
 }
 
 .panel[hidden] {
     display: none;
 }
 
-/* ========================================
-   GALERÍA DE FOTOS
-======================================== */
+/* GALERÍA DE FOTOS */
 
 .rejilla-fotos {
     display: grid;
@@ -453,20 +458,18 @@ button:disabled {
 }
 
 .foto-producto {
-    border: 1px solid #e6ded9;
-    border-radius: 8px;
+    border: 1px solid #3B3532;
+    border-radius: 10px;
     padding: 12px;
-    background: #fcfaf8;
+    background: #1f1c1a;
     min-width: 0;
 }
 
-/* ========================================
-   PIE DE PÁGINA
-======================================== */
+/* PIE DE PÁGINA */
 
 footer {
     text-align: center;
-    color: #6b625d;
+    color: #D1CAC4;
     font-size: 13px;
     padding: 20px;
 }
@@ -474,7 +477,7 @@ footer {
 footer a {
     display: inline-block;
     margin-top: 8px;
-    color: #8b273e;
+    color: #D4A359;
     text-decoration: none;
 }
 
@@ -482,9 +485,7 @@ footer a:hover {
     text-decoration: underline;
 }
 
-/* ========================================
-   DISEÑO RESPONSIVE
-======================================== */
+/* ADAPTACIÓN A MÓVILES */
 
 @media (max-width: 600px) {
 
@@ -515,7 +516,7 @@ footer a:hover {
     }
 
     h1 {
-        font-size: 25px;
+        font-size: 36px;
     }
 
     .tarjeta {
@@ -528,9 +529,7 @@ footer a:hover {
     }
 }
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
+/* ACCESIBILIDAD */
 
 @media (prefers-reduced-motion: reduce) {
     *,
