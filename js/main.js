@@ -16,6 +16,7 @@ async function cargarDatos() {
         cargarInformacionGeneral(datos);
         cargarInicio(datos.home);
         cargarContacto(datos.contact);
+        cargarSobreNosotros(datos.about);
 
     } catch (error) {
         console.error("Error al cargar los datos:", error);
@@ -311,6 +312,46 @@ function cargarContacto(contacto) {
             contacto.socialText
         );
     }
+}
+
+
+// ==========================================
+// PÁGINA SOBRE NOSOTROS
+// ==========================================
+
+function cargarSobreNosotros(sobre) {
+    if (!sobre || !document.querySelector(".nosotros-historia")) return;
+
+    const presentacion = document.querySelector(".page-hero");
+
+    if (presentacion && sobre.intro) {
+        colocarTexto(presentacion.querySelector(".mini-titulo"), sobre.intro.subtitle);
+        colocarTexto(presentacion.querySelector("h1"), sobre.intro.title);
+        colocarTexto(presentacion.querySelector("p"), sobre.intro.description);
+    }
+
+    const historia = sobre.story;
+    const texto = document.querySelector(".nosotros-texto");
+
+    if (!historia || !texto) return;
+
+    colocarTexto(texto.querySelector("h2"), historia.title);
+
+    if (Array.isArray(historia.paragraphs) && historia.paragraphs.length > 0) {
+        texto.querySelectorAll("p").forEach(parrafo => parrafo.remove());
+
+        historia.paragraphs.forEach(contenido => {
+            const parrafo = document.createElement("p");
+            parrafo.textContent = contenido;
+            texto.appendChild(parrafo);
+        });
+    }
+
+    colocarImagen(
+        document.querySelector(".nosotros-imagen img"),
+        historia.image,
+        historia.title
+    );
 }
 
 

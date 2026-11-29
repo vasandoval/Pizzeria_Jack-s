@@ -7,12 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f7f3ef">
 
     <title>Administración | Pizzería JACK'S</title>
 
-    <link rel="stylesheet" href="admin.css">
-    <script src="admin.js" defer></script>
+    <link rel="stylesheet" href="admin.css?v=4">
+    <script src="admin.js?v=4" defer></script>
 </head>
 
 <body>
@@ -28,7 +28,7 @@
                 <h1>Panel de administración</h1>
 
                 <p class="descripcion">
-                    Cambia los textos, precios y fotos de tu página.
+                    Elige qué quieres cambiar.
                 </p>
             </div>
 
@@ -48,63 +48,117 @@
             <strong>Importante</strong>
 
             <p>
-                Después de pulsar «Guardar», los cambios aparecerán
+                Después de pulsar «Guardar», los cambios aparecen
                 en la página en aproximadamente 1 o 2 minutos.
-
-                Si cambias una foto, guarda también la sección
-                donde la utilizaste.
             </p>
 
         </section>
 
 
-        <!-- INFORMACIÓN DEL SITIO -->
-        <section class="tarjeta">
+        <!-- PESTAÑAS -->
+        <nav
+            class="pestanas"
+            role="tablist"
+            aria-label="Secciones del panel">
+
+            <button
+                type="button"
+                role="tab"
+                class="pestana"
+                data-tab="menu"
+                aria-selected="true"
+                aria-controls="panel-menu">
+                Menú: textos y precios
+            </button>
+
+            <button
+                type="button"
+                role="tab"
+                class="pestana"
+                data-tab="fotos"
+                aria-selected="false"
+                aria-controls="panel-fotos"
+                tabindex="-1">
+                Menú: fotos
+            </button>
+
+            <button
+                type="button"
+                role="tab"
+                class="pestana"
+                data-tab="combos"
+                aria-selected="false"
+                aria-controls="panel-combos"
+                tabindex="-1">
+                Combos
+            </button>
+
+            <button
+                type="button"
+                role="tab"
+                class="pestana"
+                data-tab="sobre"
+                aria-selected="false"
+                aria-controls="panel-sobre"
+                tabindex="-1">
+                Sobre nosotros
+            </button>
+
+            <button
+                type="button"
+                role="tab"
+                class="pestana"
+                data-tab="inicio"
+                aria-selected="false"
+                aria-controls="panel-inicio"
+                tabindex="-1">
+                Inicio y contacto
+            </button>
+
+        </nav>
+
+
+        <!-- MENÚ: TEXTOS Y PRECIOS -->
+        <section
+            class="tarjeta panel"
+            id="panel-menu"
+            role="tabpanel"
+            aria-labelledby="panel-menu-tab">
 
             <div class="titulo-tarjeta">
 
                 <div>
-                    <h2>Información del sitio</h2>
+                    <h2>Menú: textos y precios</h2>
 
                     <p>
-                        Datos del negocio, portada, combos
-                        y datos de contacto.
+                        Nombres, descripciones y precios de los productos.
+                        Las fotos se cambian en «Menú: fotos».
                     </p>
                 </div>
 
                 <button
                     type="button"
-                    id="recargarSite"
-                    class="boton-secundario">
+                    class="boton-secundario"
+                    data-recargar="menu">
                     Volver a cargar
                 </button>
 
             </div>
 
-            <div
-                id="editorSite"
-                class="editor"
-                aria-live="polite"
-                aria-busy="true">
-
-                <p class="cargando">
-                    Cargando información...
-                </p>
-
+            <div class="editor" id="editorMenu" aria-live="polite">
+                <p class="cargando">Cargando...</p>
             </div>
 
             <div class="acciones">
 
                 <span
-                    id="estadoSite"
+                    id="estado-menu"
                     role="status"
                     aria-live="polite">
                 </span>
 
-                <button
-                    type="button"
-                    id="guardarSite">
-                    Guardar información
+                <button type="button" data-guardar="menu">
+                    Guardar menú
                 </button>
 
             </div>
@@ -112,52 +166,193 @@
         </section>
 
 
-        <!-- MENÚ -->
-        <section class="tarjeta">
+        <!-- MENÚ: FOTOS -->
+        <section
+            class="tarjeta panel"
+            id="panel-fotos"
+            role="tabpanel"
+            aria-labelledby="panel-fotos-tab"
+            hidden>
 
             <div class="titulo-tarjeta">
 
                 <div>
-                    <h2>Menú</h2>
+                    <h2>Menú: fotos</h2>
 
                     <p>
-                        Categorías, productos, precios y fotos.
+                        Cambia solo las fotos de los productos del menú.
                     </p>
                 </div>
 
                 <button
                     type="button"
-                    id="recargarMenu"
-                    class="boton-secundario">
+                    class="boton-secundario"
+                    data-recargar="menu">
                     Volver a cargar
                 </button>
 
             </div>
 
-            <div
-                id="editorMenu"
-                class="editor"
-                aria-live="polite"
-                aria-busy="true">
-
-                <p class="cargando">
-                    Cargando menú...
-                </p>
-
+            <div class="editor" id="editorFotos" aria-live="polite">
+                <p class="cargando">Cargando...</p>
             </div>
 
             <div class="acciones">
 
                 <span
-                    id="estadoMenu"
+                    id="estado-fotos"
                     role="status"
                     aria-live="polite">
                 </span>
 
+                <button type="button" data-guardar="fotos">
+                    Guardar fotos
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMBOS -->
+        <section
+            class="tarjeta panel"
+            id="panel-combos"
+            role="tabpanel"
+            aria-labelledby="panel-combos-tab"
+            hidden>
+
+            <div class="titulo-tarjeta">
+
+                <div>
+                    <h2>Combos</h2>
+
+                    <p>
+                        Los combos de la página de inicio:
+                        foto, nombre, descripción y precio.
+                    </p>
+                </div>
+
                 <button
                     type="button"
-                    id="guardarMenu">
-                    Guardar menú
+                    class="boton-secundario"
+                    data-recargar="site">
+                    Volver a cargar
+                </button>
+
+            </div>
+
+            <div class="editor" id="editorCombos" aria-live="polite">
+                <p class="cargando">Cargando...</p>
+            </div>
+
+            <div class="acciones">
+
+                <span
+                    id="estado-combos"
+                    role="status"
+                    aria-live="polite">
+                </span>
+
+                <button type="button" data-guardar="combos">
+                    Guardar combos
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE NOSOTROS -->
+        <section
+            class="tarjeta panel"
+            id="panel-sobre"
+            role="tabpanel"
+            aria-labelledby="panel-sobre-tab"
+            hidden>
+
+            <div class="titulo-tarjeta">
+
+                <div>
+                    <h2>Sobre nosotros</h2>
+
+                    <p>
+                        Los textos de la página «Sobre Nosotros».
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="boton-secundario"
+                    data-recargar="site">
+                    Volver a cargar
+                </button>
+
+            </div>
+
+            <div class="editor" id="editorSobre" aria-live="polite">
+                <p class="cargando">Cargando...</p>
+            </div>
+
+            <div class="acciones">
+
+                <span
+                    id="estado-sobre"
+                    role="status"
+                    aria-live="polite">
+                </span>
+
+                <button type="button" data-guardar="sobre">
+                    Guardar textos
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- INICIO Y CONTACTO -->
+        <section
+            class="tarjeta panel"
+            id="panel-inicio"
+            role="tabpanel"
+            aria-labelledby="panel-inicio-tab"
+            hidden>
+
+            <div class="titulo-tarjeta">
+
+                <div>
+                    <h2>Inicio y contacto</h2>
+
+                    <p>
+                        Datos del negocio, portada, producto destacado,
+                        horario y teléfono.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="boton-secundario"
+                    data-recargar="site">
+                    Volver a cargar
+                </button>
+
+            </div>
+
+            <div class="editor" id="editorInicio" aria-live="polite">
+                <p class="cargando">Cargando...</p>
+            </div>
+
+            <div class="acciones">
+
+                <span
+                    id="estado-inicio"
+                    role="status"
+                    aria-live="polite">
+                </span>
+
+                <button type="button" data-guardar="inicio">
+                    Guardar información
                 </button>
 
             </div>
