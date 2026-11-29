@@ -20,10 +20,7 @@ async function cargarDatos() {
     }
 }
 
-
-
 // FUNCIONES AUXILIARES
-
 
 function colocarTexto(elemento, texto) {
     if (elemento && texto !== undefined && texto !== null && texto !== "") {
@@ -56,10 +53,7 @@ function colocarWhatsApp(numero) {
         });
 }
 
-
-
 // INFORMACIÓN GENERAL DE LA PIZZERÍA
-
 
 function cargarInformacionGeneral(datos) {
     const marca = datos.brand;
@@ -103,10 +97,7 @@ function colocarEnlace(elemento, enlace) {
     }
 }
 
-
-
 // PÁGINA DE INICIO
-
 
 function cargarInicio(inicio) {
     if (!inicio) return;
@@ -118,10 +109,7 @@ function cargarInicio(inicio) {
     cargarHistoria(inicio.story);
 }
 
-
-
 // SECCIÓN HERO
-
 
 function cargarHero(hero) {
     if (!hero) return;
@@ -139,16 +127,23 @@ function cargarHero(hero) {
         hero.title
     );
 
-    colocarTexto(
-        document.querySelector(".hero-texto > p"),
-        hero.description
-    );
+    if (hero.description) {
+        let parrafo = document.querySelector(".hero-texto > p");
+
+        if (!parrafo) {
+            const titulo = document.querySelector(".hero-texto h1");
+
+            if (titulo) {
+                parrafo = document.createElement("p");
+                titulo.after(parrafo);
+            }
+        }
+
+        colocarTexto(parrafo, hero.description);
+    }
 }
 
-
-
 // ESTADÍSTICAS
-
 
 function cargarEstadisticas(estadisticas) {
     if (!Array.isArray(estadisticas)) return;
@@ -165,10 +160,20 @@ function cargarEstadisticas(estadisticas) {
     });
 }
 
-
-
 // PRODUCTO DESTACADO
 
+// Devuelve el elemento si existe; si no, lo crea dentro del padre.
+function asegurarElemento(padre, selector, etiqueta, clase) {
+    let elemento = padre.querySelector(selector);
+
+    if (!elemento) {
+        elemento = document.createElement(etiqueta);
+        if (clase) elemento.className = clase;
+        padre.appendChild(elemento);
+    }
+
+    return elemento;
+}
 
 function cargarProductoDestacado(producto) {
     if (!producto) return;
@@ -183,31 +188,38 @@ function cargarProductoDestacado(producto) {
         producto.name
     );
 
-    colocarTexto(
-        tarjeta.querySelector(".estrella"),
-        producto.label
-    );
+    const imagen = tarjeta.querySelector(".pizza-imagen");
+    const informacion = tarjeta.querySelector(".pizza-info");
 
-    colocarTexto(
-        tarjeta.querySelector(".precio"),
-        producto.price
-    );
+    // Etiqueta y precio van sobre la foto.
+    if (imagen && producto.label) {
+        colocarTexto(asegurarElemento(imagen, ".estrella", "span", "estrella"), producto.label);
+    }
 
-    colocarTexto(
-        tarjeta.querySelector(".pizza-info h2"),
-        producto.name
-    );
+    if (imagen && producto.price) {
+        colocarTexto(asegurarElemento(imagen, ".precio", "span", "precio"), producto.price);
+    }
 
-    colocarTexto(
-        tarjeta.querySelector(".pizza-info p"),
-        producto.description
-    );
+    // Nombre y descripción van junto a la flecha.
+    if (informacion && (producto.name || producto.description)) {
+        let textos = informacion.querySelector("div");
+
+        if (!textos) {
+            textos = document.createElement("div");
+            informacion.prepend(textos);
+        }
+
+        if (producto.name) {
+            colocarTexto(asegurarElemento(textos, "h2", "h2"), producto.name);
+        }
+
+        if (producto.description) {
+            colocarTexto(asegurarElemento(textos, "p", "p"), producto.description);
+        }
+    }
 }
 
-
-
 // COMBOS
-
 
 function cargarCombos(combos) {
     if (!Array.isArray(combos)) return;
@@ -269,10 +281,7 @@ function cargarCombos(combos) {
     });
 }
 
-
-
 // HISTORIA
-
 
 function cargarHistoria(historia) {
     if (!historia) return;
@@ -293,7 +302,6 @@ function cargarHistoria(historia) {
         historia.title
     );
 }
-
 
 // INFORMACIÓN DE CONTACTO EN EL FOOTER
 
@@ -320,7 +328,6 @@ function cargarContacto(contacto) {
         );
     }
 }
-
 
 // PÁGINA SOBRE NOSOTROS
 
@@ -358,7 +365,6 @@ function cargarSobreNosotros(sobre) {
         historia.title
     );
 }
-
 
 // INICIAR CARGA
 
