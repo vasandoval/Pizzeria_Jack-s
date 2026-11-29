@@ -65,10 +65,10 @@ export async function onRequestPost({ request, env }) {
         try {
             users = JSON.parse(env.ADMIN_USERS || "{}");
         } catch {
-            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
+            return jsonResponse({ error: "TEMP-DIAG E: ADMIN_USERS no es un JSON válido (revisa comillas rectas, llaves y que esté en una sola línea)" }, 500);
         }
         if (!users || typeof users !== "object" || Array.isArray(users)) {
-            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
+            return jsonResponse({ error: "TEMP-DIAG F: ADMIN_USERS no es un objeto { \"usuario\": \"hash\" }" }, 500);
         }
 
         const allowed = String(env.ADMIN_EMAILS || "")
@@ -86,8 +86,8 @@ export async function onRequestPost({ request, env }) {
         let valid;
         try {
             valid = await comparePasswords(password, stored);
-        } catch {
-            return jsonResponse({ error: "Error de configuración del servidor." }, 500);
+        } catch (e) {
+            return jsonResponse({ error: "TEMP-DIAG G: falló PBKDF2 en Cloudflare (iteraciones del hash: " + String(stored.split("$")[1]) + ")" }, 500);
         }
         if (!valid) return jsonResponse({ error: "TEMP-DIAG D: usuario correcto, la contraseña no coincide con el hash (iteraciones del hash: " + String(stored.split("$")[1]) + ")" }, 401);
         attempts.delete(ip);
