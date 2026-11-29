@@ -57,10 +57,10 @@ export async function onRequestPost({ request, env }) {
         const data = await readSmallJson(request);
         const email = typeof data?.email === "string" ? data.email.trim().toLowerCase() : "";
         const password = typeof data?.password === "string" ? data.password : "";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !password || password.length > 1024) {
-            return jsonResponse({ error: "Correo o contraseña incorrectos." }, 401);
+        if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /^[a-z0-9._-]{3,40}$/.test(email)) || email.length > 254 || !password || password.length > 1024) {
+            return jsonResponse({ error: "Usuario o contraseña incorrectos." }, 401);
         }
-        const genericFail = () => jsonResponse({ error: "Correo o contraseña incorrectos." }, 401);
+        const genericFail = () => jsonResponse({ error: "Usuario o contraseña incorrectos." }, 401);
         let users;
         try {
             users = JSON.parse(env.ADMIN_USERS || "{}");
