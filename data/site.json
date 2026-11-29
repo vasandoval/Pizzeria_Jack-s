@@ -34,6 +34,13 @@
         "name": "Hamburguesa Trijack's en combo",
         "description": "Carne de res, cerdo y pollo, tocineta, tres porciones de queso, huevo de codorniz y gaseosa",
         "price": "$29.500"
+      },
+      {
+        "image": "assets/Fotos/combo-3-mx24yrn4.jpg",
+        "category": "Hamburgesas",
+        "name": "Hamburguesa sencilla en combo",
+        "description": "Carne de res, cerdo y pollo, tocineta, tres porciones de queso, huevo de codorniz y gaseosa",
+        "price": "25.550"
       }
     ],
     "story": {
