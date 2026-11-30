@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Pizzería JACK'S",
-    "logo": "assets/Fotos/logo/logo-jacks.jpeg",
+    "logo": "assets/Fotos/logo-mx24vd1q.jpg",
     "whatsapp": "573132634986",
     "socialLinks": {
       "instagram": "https://www.instagram.com/jacks_pizzeria8072/",
@@ -58,6 +58,8 @@
       ],
       "image": "assets/Fotos/Local afuera.jpeg"
     },
+    "mission": "",
+    "vision": "",
     "values": []
   },
   "contact": {
