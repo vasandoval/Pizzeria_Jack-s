@@ -1,1 +1,139 @@
-*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:#181615;color:#F8F6F4;font-family:'Open Sans',Arial,sans-serif}.login-contenedor{width:100%;max-width:420px;padding:35px;background:#23201E;border:1px solid #3B3532;border-radius:14px}.etiqueta{color:#D4A359;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}h1{font-size:27px;margin-bottom:10px}.descripcion{color:#D1CAC4;line-height:1.5;margin-bottom:25px}.campo{margin-bottom:18px}.campo label{display:block;margin-bottom:8px;font-size:14px}.campo input{width:100%;padding:13px;background:#181615;border:1px solid #3B3532;border-radius:7px;color:white;font-size:16px}.campo input:focus{outline:2px solid #D4A359}button{width:100%;padding:13px;border:0;border-radius:7px;background:#C41E3A;color:white;font-weight:700;font-size:15px;cursor:pointer}button:hover{background:#a81931}button:disabled{opacity:.6;cursor:wait}#mensaje{min-height:22px;margin-top:14px;color:#ffb5b5;font-size:14px}.volver{display:inline-block;margin-top:22px;color:#D4A359;text-decoration:none}@media(max-width:480px){.login-contenedor{padding:25px 20px}}
+
+/*CONFIGURACIÓN GENERAL*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*CUERPO DE LA PÁGINA*/
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: #181615;
+    color: #F8F6F4;
+    font-family: 'Open Sans', Arial, sans-serif;
+}
+
+/*CONTENEDOR DEL LOGIN*/
+
+.login-contenedor {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+
+    background: #23201E;
+    border: 1px solid #3B3532;
+    border-radius: 14px;
+}
+
+/*TEXTOS Y TÍTULOS*/
+
+.etiqueta {
+    margin-bottom: 12px;
+
+    color: #D4A359;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 27px;
+}
+
+.descripcion {
+    margin-bottom: 25px;
+
+    color: #D1CAC4;
+    line-height: 1.5;
+}
+
+/*CAMPOS DEL FORMULARIO*/
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px;
+
+    background: #181615;
+    border: 1px solid #3B3532;
+    border-radius: 7px;
+
+    color: white;
+    font-size: 16px;
+}
+
+.campo input:focus {
+    outline: 2px solid #D4A359;
+}
+
+/*BOTÓN DE INICIO DE SESIÓN*/
+
+button {
+    width: 100%;
+    padding: 13px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: #C41E3A;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a81931;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/*MENSAJES DE ERROR*/
+
+#mensaje {
+    min-height: 22px;
+    margin-top: 14px;
+
+    color: #ffb5b5;
+    font-size: 14px;
+}
+
+/*ENLACE PARA VOLVER*/
+
+.volver {
+    display: inline-block;
+    margin-top: 22px;
+
+    color: #D4A359;
+    text-decoration: none;
+}
+
+/*DISEÑO RESPONSIVE*/
+
+@media (max-width: 480px) {
+    .login-contenedor {
+        padding: 25px 20px;
+    }
+}
