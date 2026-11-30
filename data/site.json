@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Pizzería JACK'S",
-    "logo": "assets/Fotos/logo-mx24vd1q.jpg",
+    "logo": "assets/Fotos/logo/logo-jacks.jpeg",
     "whatsapp": "573132634986",
     "socialLinks": {
       "instagram": "https://www.instagram.com/jacks_pizzeria8072/",
@@ -57,7 +57,8 @@
         "Hoy preparamos pizzas, hamburguesas, perros calientes, lasañas y mucho más, siempre con la misma ilusión del primer día. Aquí queremos que te sientas como en casa."
       ],
       "image": "assets/Fotos/Local afuera.jpeg"
-    }
+    },
+    "values": []
   },
   "contact": {
     "title": "Contacto",
