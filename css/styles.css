@@ -149,9 +149,9 @@ main {
 /* HERO */
 
 .hero {
-    /*position: relative;
+    /*position: relative;*/
     padding: 80px 0;
-    overflow: hidden;*/
+    /*overflow: hidden;*/
 
     overflow-x: clip;
 }
